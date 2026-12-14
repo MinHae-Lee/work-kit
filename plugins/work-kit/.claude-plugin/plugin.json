@@ -1,0 +1,16 @@
+{
+  "name": "work-kit",
+  "version": "0.1.0",
+  "description": "개인 위키에 업무 기록을 쌓고(wiki-ingest), 근거와 함께 찾고(wiki-query), 점검하는(wiki-lint) 스킬",
+  "author": {
+    "name": "work-kit"
+  },
+  "userConfig": {
+    "wiki_path": {
+      "type": "directory",
+      "title": "위키 폴더",
+      "description": "내 위키를 둘 폴더의 절대 경로(예: ~/my-wiki). 다른 프로젝트 저장소 안이 아닌 독립된 폴더를 지정합니다. 아직 없는 폴더여도 됩니다.",
+      "required": true
+    }
+  }
+}
