@@ -1,7 +1,7 @@
 {
   "name": "work-kit",
-  "version": "0.3.0",
-  "description": "레포에 CLAUDE.md로 구조와 변경 흐름을 이어 두고(repo-check), 설계부터 환류까지 다섯 단계로 개발하고(sdd-*), 개인 위키에 업무 기록을 쌓고(wiki-ingest), 근거와 함께 찾고(wiki-query), 점검하는(wiki-lint) 스킬",
+  "version": "0.4.0",
+  "description": "레포에 CLAUDE.md로 구조와 변경 흐름을 이어 두고(repo-check), 설계부터 환류까지 다섯 단계로 개발하고(sdd-*), C/C++에서 테스트를 먼저 쓰게 하고(tdd-guard), 개인 위키에 업무 기록을 쌓고(wiki-ingest), 근거와 함께 찾고(wiki-query), 점검하는(wiki-lint) 스킬",
   "author": {
     "name": "work-kit"
   },
