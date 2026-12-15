@@ -31,19 +31,22 @@ Claude Code에서 차례로 입력합니다.
 /plugin install work-kit@work-kit
 ```
 
-설치 중에 **위키 폴더**를 묻습니다. 위키를 둘 폴더의 절대 경로를 적습니다(예: `~/my-wiki`).
+### 각자 정하는 값: 위키 폴더
+
+설치 중에 **위키 폴더**를 한 번 묻습니다. 사람마다 다른 값이라 각자 자기 컴퓨터의 경로를 적습니다(예: `~/my-wiki`). 이 값은 내 컴퓨터의 Claude Code 설정에만 저장되고, 저장소나 다른 사람에게는 영향이 없습니다.
 
 - 아직 없는 폴더여도 됩니다. 처음 `/work-kit:wiki-ingest`를 실행할 때 확인을 받고 만듭니다.
 - 위키만 두는 독립된 폴더로 정합니다. 프로젝트 저장소나 그 안의 폴더를 지정하면 위키 기록이 그 저장소에 섞이므로 진행하지 않고 알려 줍니다.
 - 지금은 위키를 쓰지 않으려는 경우에도 정해야 설치됩니다. 실제 폴더는 위키를 시작할 때까지 만들지 않습니다.
 - 경로는 각자 정합니다. 어느 폴더에서 실행해도 여기서 정한 위키만 읽고 씁니다.
 
-나중에 바꾸려면 `/plugin configure work-kit@work-kit`을 실행하고 Claude Code를 다시 시작합니다.
+**확인하거나 바꾸려면** `/plugin configure work-kit@work-kit`을 실행하고 Claude Code를 다시 시작합니다. 잘못 적었거나 다른 폴더로 옮길 때도 이 명령으로 정합니다. 위키 스킬을 실행했는데 위키 폴더가 정해지지 않았다고 나오면 이 단계를 하면 됩니다.
 
 ## 빠른 시작
 
-설치를 마쳤다면 이 세 가지를 해 봅니다. 스킬마다 자세한 사용법은 위 표의 이름을 누르면 나옵니다.
+설치를 마쳤다면 차례로 해 봅니다. 스킬마다 자세한 사용법은 위 표의 이름을 누르면 나옵니다.
 
+0. **위키 폴더 확인:** 설치할 때 정한 위키 폴더가 맞는지 확인합니다. 바꾸려면 `/plugin configure work-kit@work-kit`으로 정하고 다시 시작합니다. → [각자 정하는 값: 위키 폴더](#각자-정하는-값-위키-폴더)
 1. **레포 준비:** 맡은 레포 폴더에서 `/work-kit:repo-check`를 실행합니다. Claude가 `CLAUDE.md`를 둘 곳과 변경 흐름을 지도로 보여 주고 질문합니다. 승인하기 전에는 어떤 파일도 바뀌지 않습니다. → [repo-check 사용법](plugins/work-kit/skills/repo-check/README.md)
 2. **위키에 기록 남기기:** 먼저 `/work-kit:wiki-ingest`를 실행해 설치할 때 정한 위키 폴더에 기본 구조를 만듭니다. 그다음 위키 폴더의 `raw/`에 업무 기록 md 파일 하나를 넣고 `/work-kit:wiki-ingest`를 다시 실행합니다. → [wiki-ingest 사용법](plugins/work-kit/skills/wiki-ingest/README.md)
 3. **위키에서 찾기:** `/work-kit:wiki-query <궁금한 점>`으로 방금 넣은 기록을 근거와 함께 찾아봅니다. → [wiki-query 사용법](plugins/work-kit/skills/wiki-query/README.md)

@@ -17,7 +17,6 @@ bash plugins/work-kit/skills/repo-check/scripts/check_paths_test.sh
 bash plugins/work-kit/skills/wiki-lint/scripts/check_test.sh
 bash plugins/work-kit/skills/tdd-guard/scripts/tdd-guard_test.sh
 ```
-스크립트는 bash 3.2(macOS 기본)에서도 돌아야 한다. GNU 전용 옵션(`sed -i` 뒤 확장자 생략, `grep -P` 등)을 쓰지 않는다.
 
 ## 변경 흐름
 - 스킬 동작을 바꿀 때: `SKILL.md` → 같은 폴더의 `README.md`(사실이 SKILL.md와 맞아야 한다) → 루트 `README.md`의 스킬 표 → 그 스킬의 `*_test.sh` 실행
@@ -27,5 +26,6 @@ bash plugins/work-kit/skills/tdd-guard/scripts/tdd-guard_test.sh
 ## 지킬 것
 - 사람용 설명은 `README.md`에 쓰고 `SKILL.md`에 넣지 않는다(실행할 때마다 토큰이 든다)
 - 스킬 안의 경로는 `${CLAUDE_PLUGIN_ROOT}`, `${CLAUDE_SKILL_DIR}`, 위키 경로는 `${user_config.wiki_path}`로 쓴다
+- 사람마다 다른 값은 `plugin.json`의 `userConfig`로 설치할 때 받는다. 값이 없으면 스킬은 짐작하지 않고 멈춰서 `/plugin configure work-kit@work-kit`을 안내한다. 이런 값을 코드나 문서에 적지 않는다
 - 문서는 한국어 합니다체(README)와 평서체(SKILL.md, rules)를 따른다
 - 기능마다 `main`에서 브랜치를 따로 만들고 PR로 올린다. `main`에 바로 커밋하거나 push하지 않는다. 머지는 리뷰를 거쳐 관리자가 한다
