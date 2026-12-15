@@ -9,7 +9,7 @@
 
 | 스킬 | 하는 일 | 이렇게 말해도 됩니다 |
 |---|---|---|
-| `/work-kit:repo-check` | 레포 구조를 파악해 `CLAUDE.md`를 준비하고, 개발 뒤 어긋난 곳을 맞춤 | "레포 준비해줘", "개발 끝났으니 CLAUDE.md 맞춰줘" |
+| `/work-kit:repo-check` | 레포의 **AI Workflow Setup**(에이전트가 일할 기반)을 100점으로 재서 대시보드로 보여 주고, `CLAUDE.md`를 준비하고, 개발 뒤 어긋난 곳을 맞춤 | "AI Workflow Setup 점수 보여줘", "레포 준비해줘", "개발 끝났으니 CLAUDE.md 맞춰줘" |
 | `/work-kit:sdd-design` | SDD 1단계. 무엇을 왜 만들지 묻고 설계 문서로 정리 | "SDD로 시작하자" |
 | `/work-kit:sdd-plan` | SDD 2단계. 설계를 확인 가능한 단계로 나눔 | "SDD 계획 세워줘" |
 | `/work-kit:sdd-implement` | SDD 3단계. 계획대로 구현하고 단계마다 확인 후 커밋 | "plan.md대로 구현해줘" |
@@ -55,18 +55,25 @@ Claude Code에서 차례로 입력합니다.
 - 흐름에 있는데 고치지 않은 곳은 코드에서 빠뜨린 것인지 확인을 요청합니다.
 - 사람이 정한 규칙과 코드가 다르면 문서를 그대로 두고 묻습니다.
 
-실행할 때마다 준비가 얼마나 되었는지 지표로 보여 줍니다(숫자는 예시입니다). 상태만 보고 싶으면 여기서 멈추면 됩니다.
+실행할 때마다 먼저 **AI Workflow Setup 지수**를 재서 HTML 대시보드로 보여 줍니다. "점수만 보여줘"라고 하면 여기서 멈춥니다. 문서를 쓴 뒤에는 다시 재서 전과 후를 함께 그립니다.
 
-```
-준비 지표        전              후
-  관절         3/4 (75%)    →  4/4 (100%)    CLAUDE.md가 필요한 곳 중 있는 곳
-  흐름         1/2 (50%)    →  2/2 (100%)    고칠 곳이 빠짐없이 적힌 변경 흐름
-  확인 방법    1/2 (50%)    →  1/2 (50%)     명령으로 끝까지 확인되는 변경 흐름
-  사실 일치   28/30 (93%)   →  30/30 (100%)  적힌 경로 중 없는 것을 뺀 수
-```
+| 분류 | 배점 | 보는 것 |
+|---|---|---|
+| A 관절 | 20 | 핵심 모듈에 `CLAUDE.md`가 있는지, 루트에서 링크로 닿는지 |
+| B 문서 품질 | 15 | 길이, 바로 쓸 수 있는 명령, 핵심 파일, 맞닿은 부분 링크 |
+| C 숨은 규칙 | 15 | 모듈마다 맡은 일, 자주 하는 수정, 모르면 실패하는 것, 연결, 결정 기록 |
+| D 변경 흐름 | 20 | 고칠 곳이 빠짐없이 적혔는지, 도구가 못 잡는 연결이 적혔는지 |
+| E 검증 | 20 | 적힌 경로가 실제로 있는지, 확인 명령이 실제로 있는지 |
+| F 최신 유지 | 10 | 문서를 쓴 뒤 코드가 바뀌었는지(git 기준), 문서 검사를 CI에서 돌리는지 |
+
+- 등급: 90 이상 준비 완료 · 75 이상 준비됨 · 60 이상 일부 준비 · 40 이상 준비 부족 · 그 아래 준비 안 됨
+- 언어를 가리지 않습니다. 폴더 구조, 문서, git 이력만 봅니다.
+- 절반쯤(B2·B3·C·D·E2, 51점)은 Claude가 근거(파일 경로)와 함께 판단합니다. 근거로 세는 문서는 `CLAUDE.md`와 `CLAUDE.md`가 링크한 문서뿐입니다. README에만 있는 내용은 세지 않고, 옮기거나 링크하는 일을 ROI 액션으로 올립니다. 대시보드에 어느 항목이 판단인지 표시되고, 측정마다 조금 달라질 수 있습니다. 총점은 스크립트가 계산합니다.
+- 해당하는 것이 없는 항목(예: git이 아니어서 잴 수 없는 최신 유지)은 0점이 아니라 총점 환산에서 뺍니다.
+- 결과는 `docs/`(없으면 `.claude/`, 그것도 없으면 레포 루트)에 `repo-check-score.json`, `repo-check-map.html`로 남습니다. 이 두 파일은 승인 없이 쓰고, 커밋 여부는 직접 정합니다.
 
 - 코드는 고치지 않고, 커밋도 하지 않습니다. 빌드와 테스트는 승인받았을 때만 실행합니다.
-- 찾지 못한 흐름은 지표에 나타나지 않습니다. 100%가 문서가 완벽하다는 뜻은 아닙니다.
+- 찾지 못한 흐름은 점수에 나타나지 않습니다. 100점이 문서가 완벽하다는 뜻은 아닙니다.
 - 자동으로 실행되지 않습니다. 개발이 끝나면 직접 실행합니다.
 
 ## SDD로 개발하기
@@ -154,9 +161,10 @@ claude plugin update work-kit@work-kit
 
 ## 참고
 
-- `repo-check`가 모듈마다 짧은 안내를 두고 적힌 경로를 검증하는 방식은 Meta의 글 [How Meta used AI to map tribal knowledge in large-scale data pipelines](https://engineering.fb.com/2026/04/06/developer-tools/how-meta-used-ai-to-map-tribal-knowledge-in-large-scale-data-pipelines/)를 참고했습니다.
+- `repo-check`의 분류(길 찾기, 문서 품질, 숨은 규칙, 의존 관계, 검증, 최신 유지)와 "점수 + 대시보드 + 우선순위 할 일" 구성은 [jha0313/agentic-eng-plugin](https://github.com/jha0313/agentic-eng-plugin)의 `ai-readiness-cartography`를 참고해 "준비" 목적에 맞게 다시 만들었습니다. 배점, 문장, 코드, 템플릿은 새로 썼습니다.
+- 모듈마다 짧은 안내를 두고 적힌 경로를 검증하는 방식은 Meta의 글 [How Meta used AI to map tribal knowledge in large-scale data pipelines](https://engineering.fb.com/2026/04/06/developer-tools/how-meta-used-ai-to-map-tribal-knowledge-in-large-scale-data-pipelines/)를 참고했습니다.
 - 위키 폴더 밖에서 실행하면 파일을 읽거나 저장할 때 권한 확인이 뜰 수 있습니다. `/add-dir <위키 폴더>`를 먼저 실행하면 줄어듭니다.
 
 ## 함께 쓰면 좋은 스킬
 
-`repo-check`는 총점이나 등급을 매기지 않습니다. 레포가 AI 도구로 작업하기 좋은 상태인지 점수로 확인하려면 `ai-readiness-cartography`를 씁니다. 다른 분이 만든 스킬이라 이 플러그인에는 넣지 않았습니다. 원본 저장소 [jha0313/agentic-eng-plugin](https://github.com/jha0313/agentic-eng-plugin)에서 설치합니다.
+`repo-check`는 AI Workflow Setup, 곧 "준비" 목적의 점수입니다. 에이전트 작업 성과(G)까지 포함한 평가 점수가 필요하면 원본 `ai-readiness-cartography`를 씁니다. 다른 분이 만든 스킬이라 이 플러그인에는 넣지 않았습니다. 원본 저장소 [jha0313/agentic-eng-plugin](https://github.com/jha0313/agentic-eng-plugin)에서 설치합니다.

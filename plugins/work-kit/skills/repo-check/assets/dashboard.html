@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{REPO_NAME}} · AI Workflow Setup</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--line:#e4e4e0;--grid:#efefec;--text:#1d1d1b;--text-2:#5c5c58;--text-3:#8f8f8a;
+--blue:#2f6fde;--blue-soft:#e8f0fd;--green:#1f8a5b;--green-soft:#e5f4ec;--amber:#b7791f;--amber-soft:#fbf1e0;--red:#c53b3b;--red-soft:#fbe9e9;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 var(--sans)}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 28px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}
+header h1{margin:0;font-size:22px;font-weight:650;letter-spacing:-.01em}
+header h1 small{font-weight:500;color:var(--text-3);font-size:14px;margin-left:8px}
+.meta{display:flex;gap:18px;color:var(--text-2);font-size:12.5px;font-family:var(--mono)}
+.meta b{color:var(--text);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:15px;font-weight:650}
+.card h2 small{font-weight:500;color:var(--text-3);font-size:12px;margin-left:6px}
+.hero{display:grid;grid-template-columns:240px 1fr 300px;gap:28px;align-items:center}
+.score{font:700 64px/1 var(--mono);letter-spacing:-.03em}
+.score small{font-size:20px;color:var(--text-3);font-weight:500}
+.delta{font:600 13px var(--mono);margin-top:6px;color:var(--text-2)}
+.delta.up{color:var(--green)}.delta.down{color:var(--red)}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:650;font-size:13px;margin-top:10px}
+.badge.green{background:var(--green-soft);color:var(--green)}.badge.amber{background:var(--amber-soft);color:var(--amber)}.badge.red{background:var(--red-soft);color:var(--red)}
+.hero p{margin:0;color:var(--text-2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.stat .n{font:650 22px var(--mono)}.stat .l{font-size:11.5px;color:var(--text-3)}
+.cats{display:grid;gap:12px}
+.cat{display:grid;grid-template-columns:200px 1fr 88px;gap:14px;align-items:center}
+.cat .name{font-weight:600}.cat .name small{display:block;font-weight:400;color:var(--text-3);font-size:11.5px}
+.cat .num{font:600 13px var(--mono);text-align:right}
+svg.bar{width:100%;height:10px;display:block}
+svg.bar .track{fill:var(--grid)}svg.bar .prev{fill:#c9c9c4}
+svg.bar .good{fill:var(--green)}svg.bar .warn{fill:var(--amber)}svg.bar .bad{fill:var(--red)}svg.bar .na{fill:none}
+.subs{grid-column:2 / 4;display:flex;flex-wrap:wrap;gap:6px;margin-top:-4px}
+.sub{font:11px var(--mono);color:var(--text-2);background:var(--grid);border-radius:4px;padding:2px 7px}
+.sub.judgment{background:var(--blue-soft);color:var(--blue)}.sub.zero{color:var(--red)}.sub.na{color:var(--text-3)}
+.legend{display:flex;gap:16px;font-size:11.5px;color:var(--text-3);margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.legend .k-script{background:var(--grid)}.legend .k-judgment{background:var(--blue-soft)}.legend .k-prev{background:#c9c9c4}
+.map-card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:20px;overflow:hidden}
+.map-head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.map-head h2{margin:0;font-size:15px;font-weight:650}.map-head .map-sub{font-size:12px;color:var(--text-3);margin-top:2px}
+.map-legend{display:flex;flex-wrap:wrap;gap:14px;font:11px var(--mono);color:var(--text-2);align-items:center;justify-content:flex-end}
+.map-legend span{display:inline-flex;align-items:center;gap:6px}
+.lg{display:inline-block;width:10px;height:10px}.lg.ctx{border-radius:50%;background:var(--blue)}.lg.none{border-radius:50%;background:var(--red)}
+.lg.hot{border-radius:2px;background:var(--red-soft);border:1px solid var(--red)}.lg.warm{border-radius:2px;background:var(--amber-soft);border:1px solid var(--amber)}
+.lg.typed{width:22px;height:0;border-top:1.5px solid var(--blue)}.lg.dep{width:22px;height:0;border-top:1.5px dashed var(--text-3)}.lg.hidden{width:22px;height:0;border-top:1.5px dashed var(--red)}
+.map-body{padding:22px 22px 26px}
+svg.map{display:block;width:100%;height:auto}
+svg.map .grid-bg path{stroke:var(--grid);stroke-width:1}
+svg.map .col-head{font:600 11px var(--mono);fill:var(--text-2);letter-spacing:.08em;text-transform:uppercase;text-anchor:middle}
+svg.map .node-card{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+svg.map .node-card.accent{stroke:var(--blue);stroke-width:1.5}
+svg.map .node-card.missing{stroke:var(--red);stroke-width:1.2;stroke-dasharray:5 4}
+svg.map .node-card.external{stroke:var(--amber);stroke-width:1.2}
+svg.map .node-card.excluded{fill:var(--bg);stroke:var(--line);stroke-dasharray:3 3}
+svg.map .ring{fill:var(--blue-soft)}svg.map .ring.none{fill:var(--red-soft)}
+svg.map .dot{fill:var(--blue)}svg.map .dot.none{fill:var(--red)}svg.map .dot.warn{fill:var(--amber)}svg.map .dot.ok{fill:var(--green)}
+svg.map .node-title{font:600 13px var(--sans);fill:var(--text)}
+svg.map .node-meta{font:11px var(--mono);fill:var(--text-3)}
+svg.map .node-kpi{font:650 12px var(--mono);fill:var(--text-2);text-anchor:end}svg.map .node-kpi.bad{fill:var(--red)}svg.map .node-kpi.accent{fill:var(--blue)}
+svg.map .file-row{fill:var(--grid)}svg.map .file-row.ctx{fill:var(--blue-soft)}svg.map .file-row.warm{fill:var(--amber-soft);stroke:var(--amber)}svg.map .file-row.hot{fill:var(--red-soft);stroke:var(--red)}
+svg.map .file-name{font:11px var(--mono);fill:var(--text-2)}svg.map .file-name.ctx{fill:var(--blue);font-weight:600}svg.map .file-name.warm{fill:var(--amber);font-weight:600}svg.map .file-name.hot{fill:var(--red);font-weight:600}
+svg.map .file-lines{font:11px var(--mono);fill:var(--text-3);text-anchor:end}svg.map .file-lines.hot{fill:var(--red);font-weight:600}
+svg.map .edge{fill:none;stroke-width:1.4}svg.map .edge.typed{stroke:var(--blue)}svg.map .edge.dep{stroke:var(--text-3);stroke-dasharray:4 4}svg.map .edge.hidden{stroke:var(--red);stroke-dasharray:4 4}
+svg.map .edge-label{font:600 11px var(--mono);fill:var(--blue)}svg.map .edge-label.dep{fill:var(--text-2)}svg.map .edge-label.hidden{fill:var(--red)}
+svg.map .label-bg{fill:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--text-3);font-size:11.5px;border-bottom:1px solid var(--line);padding:6px 8px}
+td{border-bottom:1px solid var(--grid);padding:8px;vertical-align:top}
+td code,p code,li code{font:12px var(--mono);background:var(--grid);padding:1px 5px;border-radius:3px}
+.tag{display:inline-block;font:600 11px var(--mono);border-radius:4px;padding:1px 7px;background:var(--grid)}
+.tag.A,.tag.B,.tag.C,.tag.D,.tag.E,.tag.F{background:var(--blue-soft);color:var(--blue)}
+.ok-t{color:var(--green);font-weight:600}.warn-t{color:var(--amber);font-weight:600}.bad-t{color:var(--red);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+ul.plain{margin:0;padding-left:18px}ul.plain li{margin:4px 0}
+.idx-label{font-size:12px;font-weight:650;color:var(--text-3);letter-spacing:.06em;margin-bottom:4px}
+.split{font:12px var(--mono);color:var(--text-3);margin-top:8px}
+.weak{margin:0 0 8px;color:var(--text-2)}.weak b{color:var(--text)}
+.cat .note{grid-column:1 / 4;font-size:12.5px;color:var(--text-2);margin-top:-6px}
+.wins{display:grid;gap:10px}
+.win{border:1px solid var(--line);border-left:3px solid var(--green);border-radius:8px;padding:10px 12px}
+.win .t{font-weight:650}.win .d{font-size:12.5px;color:var(--text-2);margin-top:3px}
+.win .lev{font-size:12px;color:var(--blue);margin-top:5px}
+.roi{font:650 13px var(--mono)}
+.src{display:inline-block;font-size:10.5px;font-weight:650;border-radius:4px;padding:0 6px;margin-left:4px}
+.src.strength{background:var(--green-soft);color:var(--green)}.src.gap{background:var(--amber-soft);color:var(--amber)}
+footer{color:var(--text-3);font-size:12px;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:20px}
+@media (max-width:900px){.hero,.two{grid-template-columns:1fr}.cat{grid-template-columns:1fr}.subs{grid-column:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>{{REPO_NAME}} <small>AI Workflow Setup</small></h1>
+  <div class="meta"><span>측정 <b>{{DATE}}</b></span><span>브랜치 <b>{{BRANCH}}</b></span><span>모듈 <b>{{MODULES}}</b></span><span>CLAUDE.md <b>{{DOCS}}</b></span></div>
+</header>
+
+<section class="card hero">
+  <div>
+    <div class="idx-label">AI Workflow Setup 지수</div>
+    <div class="score">{{TOTAL}}<small>/100</small></div>
+    {{DELTA}}
+    <span class="badge {{GRADE_COLOR}}">{{GRADE}}</span>
+    <div class="split">스크립트 {{SCRIPT_PTS}} · 판단 {{JUDGE_PTS}} · 해당 배점 {{APPLICABLE}}</div>
+  </div>
+  <div>
+    <p class="weak">가장 약한 분류: {{WEAKEST}}</p>
+    <p>{{SUMMARY}}</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">{{STAT_MODULES}}</div><div class="l">CLAUDE.md가 있는 모듈</div></div>
+    <div class="stat"><div class="n">{{STAT_PATHS}}</div><div class="l">살아 있는 문서 경로</div></div>
+    <div class="stat"><div class="n">{{STAT_FLOWS}}</div><div class="l">문서에 적힌 변경 흐름</div></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>6개 분류 — 분류별 점수 <small>75% 이상 초록 · 50–74% 주황 · 50% 미만 빨강 · 해당 없음은 총점 환산에서 뺀다</small></h2>
+  <div class="cats">
+{{CATEGORY_ROWS}}
+  </div>
+  <div class="legend"><span><i class="k-script"></i>스크립트가 잼</span><span><i class="k-judgment"></i>Claude가 근거와 함께 판단</span><span><i class="k-prev"></i>이전 측정</span></div>
+</section>
+
+<section class="map-card">
+  <div class="map-head">
+    <div><h2>구조 지도</h2><div class="map-sub">노드 = 디렉터리 · 엣지 = 의존과 연결 · 카드 오른쪽 위 수치는 그 영역의 준비 지표</div></div>
+    <div class="map-legend"><span><i class="lg ctx"></i>CLAUDE.md 있음</span><span><i class="lg none"></i>없음·끊긴 경로</span><span><i class="lg warm"></i>300줄+</span><span><i class="lg hot"></i>1000줄+</span><span><i class="lg typed"></i>include·호출·타입</span><span><i class="lg dep"></i>의존</span><span><i class="lg hidden"></i>도구가 못 잡고 문서에도 없음</span></div>
+  </div>
+  <div class="map-body">
+<!-- <svg class="map" viewBox="0 0 1180 높이"> 하나로 그린다. style 속성 없이 아래 클래스만 쓴다.
+     바탕   <g class="grid-bg"> 안에 80px 간격 가로·세로 path
+     열     text.col-head: 맨 위(y≈32)에 레포 구성대로 2~4개 영역 이름(예: "앱 · 루트", "SDK · vendor/", "런타임 · bin/")
+     루트   위쪽 가운데에 루트 CLAUDE.md 카드. rect.node-card(.accent 있음 / .missing 없음) + circle.ring(.none) + circle.dot(.none)
+            + text.node-title "CLAUDE.md (root)" + text.node-meta(내용 또는 "없음") + text.node-kpi(.accent "N ln" / .bad "0 ctx")
+     열마다 모듈 CLAUDE.md 카드(있으면 .accent, 없으면 .missing) → 그 아래 폴더 카드 rect.node-card
+            + text.node-title(폴더) + text.node-meta(맡은 일 한 줄) + text.node-kpi
+            + 파일 행 rect.file-row(.ctx CLAUDE.md, .warm 300줄+, .hot 1000줄+) + text.file-name(같은 클래스) + text.file-lines(.hot)
+              줄 수는 JSON의 top_files·large_files 값만 쓴다
+     없는 것  rect.node-card.missing + circle.dot.none + text.node-kpi.bad (예: "tests/ — 없음" · "0 suites", "CI — 없음")
+     레포 밖  rect.node-card.external (라이선스, 모델, 서버 …)   제외 폴더  rect.node-card.excluded(안에 무엇이 있는지 적는다)
+     끊긴 경로가 있는 카드는 오른쪽 위에 circle.dot.none
+     연결   곡선 path.edge(.typed include·호출·타입 / .dep 의존·복사 / .hidden 도구가 못 잡고 문서에도 없음)
+            + text.edge-label(같은 클래스). 라벨 뒤에 rect.label-bg를 깔고 선·카드와 겹치지 않게 둔다 -->
+{{STRUCTURE_MAP}}
+  </div>
+</section>
+
+<section class="card">
+  <h2>변경 흐름 <small>여기를 고치면 → 다음은 저기 → 이 명령으로 확인</small></h2>
+<!-- <table><tr><th>흐름</th><th>고칠 곳</th><th>문서</th><th>확인 명령</th></tr>
+     <tr><td>…</td><td><code>a</code> → <code>b</code></td><td class="ok-t">빠짐없음</td><td><code>make check</code> <span class="ok-t">있음</span></td></tr></table>
+     흐름이 없으면 <p>찾은 흐름이 없다. 이유: …</p> -->
+{{FLOWS}}
+</section>
+
+<section class="two">
+  <div class="card">
+    <h2>강점 · 살릴 것 <small>근거와 함께, 이 강점을 살리는 법</small></h2>
+    <div class="wins">
+{{STRENGTHS}}
+    </div>
+  </div>
+  <div class="card">
+    <h2>최우선 ROI 액션 <small>ROI = 오를 점수 ÷ 작업 시간</small></h2>
+{{ACTIONS}}
+  </div>
+</section>
+
+<footer>
+  <span>{{REPO_NAME}} · repo-check · AI Workflow Setup · {{DATE}}</span>
+  <span>판단 항목은 측정마다 조금 달라질 수 있다. 찾지 못한 흐름은 점수에 나타나지 않는다.</span>
+</footer>
+
+</div>
+</body>
+</html>
