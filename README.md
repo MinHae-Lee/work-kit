@@ -45,7 +45,7 @@ Claude Code에서 차례로 입력합니다.
 설치를 마쳤다면 이 세 가지를 해 봅니다. 스킬마다 자세한 사용법은 위 표의 이름을 누르면 나옵니다.
 
 1. **레포 준비:** 맡은 레포 폴더에서 `/work-kit:repo-check`를 실행합니다. Claude가 `CLAUDE.md`를 둘 곳과 변경 흐름을 지도로 보여 주고 질문합니다. 승인하기 전에는 어떤 파일도 바뀌지 않습니다. → [repo-check 사용법](plugins/work-kit/skills/repo-check/README.md)
-2. **위키에 기록 남기기:** 설치할 때 정한 위키 폴더의 `raw/`에 업무 기록 md 파일 하나를 넣고 `/work-kit:wiki-ingest`를 실행합니다. 처음이면 위키 구조부터 만듭니다. → [wiki-ingest 사용법](plugins/work-kit/skills/wiki-ingest/README.md)
+2. **위키에 기록 남기기:** 먼저 `/work-kit:wiki-ingest`를 실행해 설치할 때 정한 위키 폴더에 기본 구조를 만듭니다. 그다음 위키 폴더의 `raw/`에 업무 기록 md 파일 하나를 넣고 `/work-kit:wiki-ingest`를 다시 실행합니다. → [wiki-ingest 사용법](plugins/work-kit/skills/wiki-ingest/README.md)
 3. **위키에서 찾기:** `/work-kit:wiki-query <궁금한 점>`으로 방금 넣은 기록을 근거와 함께 찾아봅니다. → [wiki-query 사용법](plugins/work-kit/skills/wiki-query/README.md)
 
 새 기능을 설계부터 만들려면 [SDD 전체 흐름](plugins/work-kit/skills/sdd-design/README.md#sdd-전체-흐름)을, C/C++ 프로젝트라면 [tdd-guard 사용법](plugins/work-kit/skills/tdd-guard/README.md)을 봅니다.
