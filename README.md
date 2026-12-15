@@ -9,16 +9,16 @@
 
 | 스킬 | 하는 일 | 이렇게 말해도 됩니다 |
 |---|---|---|
-| `/work-kit:repo-check` | 레포의 **AI Workflow Setup**(에이전트가 일할 기반)을 100점으로 재서 대시보드로 보여 주고, `CLAUDE.md`를 준비하고, 개발 뒤 어긋난 곳을 맞춤 | "AI Workflow Setup 점수 보여줘", "레포 준비해줘", "개발 끝났으니 CLAUDE.md 맞춰줘" |
-| `/work-kit:sdd-design` | SDD 1단계. 무엇을 왜 만들지 묻고 설계 문서로 정리 | "SDD로 시작하자" |
-| `/work-kit:sdd-plan` | SDD 2단계. 설계를 확인 가능한 단계로 나눔 | "SDD 계획 세워줘" |
-| `/work-kit:sdd-implement` | SDD 3단계. 계획대로 구현하고 단계마다 확인 후 커밋 | "plan.md대로 구현해줘" |
-| `/work-kit:sdd-review` | SDD 4단계. 설계와 비교해 점검하고 교정 지시를 기록 | "설계대로 구현됐는지 봐줘" |
-| `/work-kit:sdd-reflect` | SDD 5단계. 실패와 교정에서 배운 것을 규칙으로 남김 | "SDD 환류하자" |
-| `/work-kit:tdd-guard` | C/C++ 프로젝트에 등록해 테스트를 먼저 쓰게 하고, 요청한 동작마다 PASS/FAIL로 보고 | "이 프로젝트에 tdd-guard 등록해줘" |
-| `/work-kit:wiki-ingest` | `raw/`에 넣은 원본을 읽어 위키에 반영 | "새로 넣은 raw 정리해줘" |
-| `/work-kit:wiki-query` | 위키를 근거로 답하고 출처 링크를 표시 | "예전에 이거 어떻게 결정했더라, 위키에서 찾아줘" |
-| `/work-kit:wiki-lint` | 끊어진 링크, 빠진 근거, 반영 안 된 원본 점검 | "위키 점검해줘" |
+| [`/work-kit:repo-check`](plugins/work-kit/skills/repo-check/README.md) | 레포의 **AI Workflow Setup**(에이전트가 일할 기반)을 100점으로 재서 대시보드로 보여 주고, `CLAUDE.md`를 준비하고, 개발 뒤 어긋난 곳을 맞춤 | "AI Workflow Setup 점수 보여줘", "레포 준비해줘", "개발 끝났으니 CLAUDE.md 맞춰줘" |
+| [`/work-kit:sdd-design`](plugins/work-kit/skills/sdd-design/README.md) | SDD 1단계. 무엇을 왜 만들지 묻고 설계 문서로 정리 | "SDD로 시작하자" |
+| [`/work-kit:sdd-plan`](plugins/work-kit/skills/sdd-plan/README.md) | SDD 2단계. 설계를 확인 가능한 단계로 나눔 | "SDD 계획 세워줘" |
+| [`/work-kit:sdd-implement`](plugins/work-kit/skills/sdd-implement/README.md) | SDD 3단계. 계획대로 구현하고 단계마다 확인 후 커밋 | "plan.md대로 구현해줘" |
+| [`/work-kit:sdd-review`](plugins/work-kit/skills/sdd-review/README.md) | SDD 4단계. 설계와 비교해 점검하고 교정 지시를 기록 | "설계대로 구현됐는지 봐줘" |
+| [`/work-kit:sdd-reflect`](plugins/work-kit/skills/sdd-reflect/README.md) | SDD 5단계. 실패와 교정에서 배운 것을 규칙으로 남김 | "SDD 환류하자" |
+| [`/work-kit:tdd-guard`](plugins/work-kit/skills/tdd-guard/README.md) | C/C++ 프로젝트에 등록해 테스트를 먼저 쓰게 하고, 요청한 동작마다 PASS/FAIL로 보고 | "이 프로젝트에 tdd-guard 등록해줘" |
+| [`/work-kit:wiki-ingest`](plugins/work-kit/skills/wiki-ingest/README.md) | `raw/`에 넣은 원본을 읽어 위키에 반영 | "새로 넣은 raw 정리해줘" |
+| [`/work-kit:wiki-query`](plugins/work-kit/skills/wiki-query/README.md) | 위키를 근거로 답하고 출처 링크를 표시 | "예전에 이거 어떻게 결정했더라, 위키에서 찾아줘" |
+| [`/work-kit:wiki-lint`](plugins/work-kit/skills/wiki-lint/README.md) | 끊어진 링크, 빠진 근거, 반영 안 된 원본 점검 | "위키 점검해줘" |
 
 ## 설치
 
@@ -31,122 +31,40 @@ Claude Code에서 차례로 입력합니다.
 /plugin install work-kit@work-kit
 ```
 
-설치 중에 **위키 폴더**를 묻습니다. 위키를 둘 폴더의 절대 경로를 적습니다(예: `~/my-wiki`).
+### 각자 정하는 값: 위키 폴더
+
+설치 중에 **위키 폴더**를 한 번 묻습니다. 사람마다 다른 값이라 각자 자기 컴퓨터의 경로를 적습니다(예: `~/my-wiki`). 이 값은 내 컴퓨터의 Claude Code 설정에만 저장되고, 저장소나 다른 사람에게는 영향이 없습니다.
 
 - 아직 없는 폴더여도 됩니다. 처음 `/work-kit:wiki-ingest`를 실행할 때 확인을 받고 만듭니다.
 - 위키만 두는 독립된 폴더로 정합니다. 프로젝트 저장소나 그 안의 폴더를 지정하면 위키 기록이 그 저장소에 섞이므로 진행하지 않고 알려 줍니다.
 - 지금은 위키를 쓰지 않으려는 경우에도 정해야 설치됩니다. 실제 폴더는 위키를 시작할 때까지 만들지 않습니다.
 - 경로는 각자 정합니다. 어느 폴더에서 실행해도 여기서 정한 위키만 읽고 씁니다.
 
-나중에 바꾸려면 `/plugin configure work-kit@work-kit`을 실행하고 Claude Code를 다시 시작합니다.
+**확인하거나 바꾸려면** `/plugin configure work-kit@work-kit`을 실행하고 Claude Code를 다시 시작합니다. 잘못 적었거나 다른 폴더로 옮길 때도 이 명령으로 정합니다. 위키 스킬을 실행했는데 위키 폴더가 정해지지 않았다고 나오면 이 단계를 하면 됩니다.
 
-## 레포 준비하기
+## 빠른 시작
 
-맡은 레포 폴더에서 `/work-kit:repo-check`를 실행합니다.
+설치를 마쳤다면 차례로 해 봅니다. 스킬마다 자세한 사용법은 위 표의 이름을 누르면 나옵니다.
 
-처음에는 준비부터 시작합니다. `CLAUDE.md`가 이미 있어도 변경 흐름이 적혀 있지 않으면 마찬가지입니다.
+0. **위키 폴더 확인:** 설치할 때 정한 위키 폴더가 맞는지 확인합니다. 바꾸려면 `/plugin configure work-kit@work-kit`으로 정하고 다시 시작합니다. → [각자 정하는 값: 위키 폴더](#각자-정하는-값-위키-폴더)
+1. **레포 준비:** 맡은 레포 폴더에서 `/work-kit:repo-check`를 실행합니다. Claude가 AI Workflow Setup 점수를 대시보드로 보여 주고, `CLAUDE.md`를 둘 곳과 변경 흐름을 지도로 보여 주며 질문합니다. 승인하기 전에는 어떤 파일도 바뀌지 않습니다. → [repo-check 사용법](plugins/work-kit/skills/repo-check/README.md)
+2. **위키에 기록 남기기:** 먼저 `/work-kit:wiki-ingest`를 실행해 설치할 때 정한 위키 폴더에 기본 구조를 만듭니다. 그다음 위키 폴더의 `raw/`에 업무 기록 md 파일 하나를 넣고 `/work-kit:wiki-ingest`를 다시 실행합니다. → [wiki-ingest 사용법](plugins/work-kit/skills/wiki-ingest/README.md)
+3. **위키에서 찾기:** `/work-kit:wiki-query <궁금한 점>`으로 방금 넣은 기록을 근거와 함께 찾아봅니다. → [wiki-query 사용법](plugins/work-kit/skills/wiki-query/README.md)
 
-1. **지도:** 어디에 `CLAUDE.md`를 둘지, 무엇을 고칠 때 어디까지 이어지는지 보여 주고 코드로 알 수 없는 것을 묻습니다.
-2. **초안:** 답을 반영한 내용을 보여 줍니다. 승인해야 파일을 씁니다.
-
-개발이 끝난 뒤 다시 실행하면 **갱신**으로, 어긋난 곳을 찾아 이렇게 나눕니다. 번호로 승인한 것만 고칩니다.
-
-- 적힌 사실이 코드와 다르면 문서 수정을 제안합니다.
-- 흐름에 있는데 고치지 않은 곳은 코드에서 빠뜨린 것인지 확인을 요청합니다.
-- 사람이 정한 규칙과 코드가 다르면 문서를 그대로 두고 묻습니다.
-
-실행할 때마다 먼저 **AI Workflow Setup 지수**를 재서 HTML 대시보드로 보여 줍니다. "점수만 보여줘"라고 하면 여기서 멈춥니다. 문서를 쓴 뒤에는 다시 재서 전과 후를 함께 그립니다.
-
-| 분류 | 배점 | 보는 것 |
-|---|---|---|
-| A 관절 | 20 | 핵심 모듈에 `CLAUDE.md`가 있는지, 루트에서 링크로 닿는지 |
-| B 문서 품질 | 15 | 길이, 바로 쓸 수 있는 명령, 핵심 파일, 맞닿은 부분 링크 |
-| C 숨은 규칙 | 15 | 모듈마다 맡은 일, 자주 하는 수정, 모르면 실패하는 것, 연결, 결정 기록 |
-| D 변경 흐름 | 20 | 고칠 곳이 빠짐없이 적혔는지, 도구가 못 잡는 연결이 적혔는지 |
-| E 검증 | 20 | 적힌 경로가 실제로 있는지, 확인 명령이 실제로 있는지 |
-| F 최신 유지 | 10 | 문서를 쓴 뒤 코드가 바뀌었는지(git 기준), 문서 검사를 CI에서 돌리는지 |
-
-- 등급: 90 이상 준비 완료 · 75 이상 준비됨 · 60 이상 일부 준비 · 40 이상 준비 부족 · 그 아래 준비 안 됨
-- 언어를 가리지 않습니다. 폴더 구조, 문서, git 이력만 봅니다.
-- 절반쯤(B2·B3·C·D·E2, 51점)은 Claude가 근거(파일 경로)와 함께 판단합니다. 근거로 세는 문서는 `CLAUDE.md`와 `CLAUDE.md`가 링크한 문서뿐입니다. README에만 있는 내용은 세지 않고, 옮기거나 링크하는 일을 ROI 액션으로 올립니다. 대시보드에 어느 항목이 판단인지 표시되고, 측정마다 조금 달라질 수 있습니다. 총점은 스크립트가 계산합니다.
-- 해당하는 것이 없는 항목(예: git이 아니어서 잴 수 없는 최신 유지)은 0점이 아니라 총점 환산에서 뺍니다.
-- 결과는 `docs/`(없으면 `.claude/`, 그것도 없으면 레포 루트)에 `repo-check-score.json`, `repo-check-map.html`로 남습니다. 이 두 파일은 승인 없이 쓰고, 커밋 여부는 직접 정합니다.
-
-- 코드는 고치지 않고, 커밋도 하지 않습니다. 빌드와 테스트는 승인받았을 때만 실행합니다.
-- 찾지 못한 흐름은 점수에 나타나지 않습니다. 100점이 문서가 완벽하다는 뜻은 아닙니다.
-- 자동으로 실행되지 않습니다. 개발이 끝나면 직접 실행합니다.
-
-## SDD로 개발하기
-
-새 프로젝트나 새 기능을 만들 때 프로젝트 폴더(git 저장소)에서 차례로 실행합니다. 한 단계가 끝나면 다음에 실행할 스킬을 알려 줍니다.
-
-| 순서 | 실행 | 내가 하는 일 | 남는 것 |
-|---|---|---|---|
-| 1 설계 | `/work-kit:sdd-design <만들 것>` | 질문에 한 가지씩 답하기 | `docs/PRD.md`, `ARCHITECTURE.md`, `ADR.md`, `CLAUDE.md` |
-| 2 계획 | `/work-kit:sdd-plan <작업 이름>` | 단계를 나눈 모양을 보고 승인하기 | `phases/<작업>/plan.md` |
-| 3 구현 | `/work-kit:sdd-implement <작업 이름>` | 막혔을 때 정해 주기 | 코드, 단계별 커밋, 시도 기록 |
-| 4 리뷰 | `/work-kit:sdd-review <작업 이름>` | 번호마다 바로 수정, 교정 단계, 보류, 설계를 바꿈 중에 고르기 | `phases/<작업>/review.md` |
-| 5 환류 | `/work-kit:sdd-reflect <작업 이름>` | 다음에도 쓸 교훈을 고르기 | `docs/LEARNINGS.md`, `CLAUDE.md`의 규칙 |
-
-- 설계에 정하지 않은 칸이 남아 있으면 계획을 세우지 않습니다.
-- 구현은 `feat-<작업>` 브랜치에서 하고 단계마다 커밋합니다. push는 하지 않습니다.
-- 확인 명령을 통과하지 못하면 다음 단계로 넘어가지 않고 멈춰서 묻습니다.
-- 다음 작업은 앞 작업의 브랜치를 합친 뒤 시작합니다. PRD에 이미 있는 기능이면 2단계부터, 없으면 1단계부터입니다.
-- 프로젝트에 맞게 절차를 바꾸려면 그 프로젝트의 `CLAUDE.md`에 "SDD 프로젝트 규칙" 절을 만들어 적습니다(예: "리뷰 기준 브랜치는 develop").
-
-간단한 수정이나 원인이 분명한 버그에는 다섯 단계를 모두 거칠 필요가 없습니다. 파일 형식과 공통 규칙은 [`sdd-rules.md`](plugins/work-kit/rules/sdd-rules.md)에 있습니다.
-
-## 테스트 먼저 개발하기 (C/C++)
-
-C/C++ 프로젝트 폴더에서 `/work-kit:tdd-guard`를 한 번 실행해 등록합니다. 그다음부터는 새 대화에서도 C/C++ 코드를 쓰거나 고칠 때 Claude가 테스트를 먼저 쓰고, 요청한 동작마다 PASS/FAIL로 보고합니다.
-
-등록하면 훅이 세 가지를 막습니다.
-
-- 테스트 없이 새 구현 파일(`.c`, `.cc`, `.cpp`, `.cxx`)을 만들기. 결과를 확인하는 내용이 없는 빈 테스트도 없는 것으로 봅니다.
-- 테스트가 실패하는 것을 보기 전에 새 구현 파일을 만들기. 구현이 없어 빌드가 깨지는 것도 실패로 봅니다.
-- 코드를 고친 뒤 테스트를 돌리지 않고 끝내기. 한 번만 막습니다.
-
-| 입력 | 하는 일 | 적용 범위 |
-|---|---|---|
-| `/work-kit:tdd-guard` | 등록합니다. 이미 등록했으면 훅을 최신으로 바꿉니다 | 프로젝트 |
-| `/work-kit:tdd-guard remove` | 등록한 훅과 설정만 지웁니다 | 프로젝트 |
-| `tdd-guard off`, `tdd-guard on` | 끄고 켭니다 | 지금 대화 |
-
-- `jq`가 필요합니다(macOS: `brew install jq`).
-- 등록하면 `.claude/hooks/tdd-guard.sh`, `.claude/settings.local.json`, `.git/info/exclude`가 바뀝니다. 내 컴퓨터에만 적용되도록 두 파일을 git에서 무시하게 해 둡니다. `settings.local.json`이 이미 커밋된 프로젝트라면 바뀐 내용이 git에 보입니다. 기존 설정은 그대로 둡니다.
-- 플러그인을 업데이트한 뒤에는 `/work-kit:tdd-guard`를 다시 실행해야 프로젝트의 훅에 반영됩니다.
-- 확실히 막는 것은 위 세 가지뿐입니다. 테스트 양과 보고 형식은 Claude에게 주는 지시라 어길 수 있습니다.
-- 테스트를 돌렸는지는 명령 이름(`ctest`, `make test`, 이름에 test가 들어간 실행 파일 등)으로 알아봅니다. 다른 명령으로 테스트하는 프로젝트에서 계속 막히면 `tdd-guard off`로 끕니다.
-
-## 위키 처음 시작하기
-
-1. `/work-kit:wiki-ingest`를 실행해 위키의 기본 구조를 만듭니다.
-2. 위키 폴더의 `raw/`에 업무 기록 md 파일을 하나 넣습니다. `raw/PROJ-12/`처럼 티켓이나 주제별로 나누면 좋습니다.
-3. `/work-kit:wiki-ingest`를 실행하고 방금 넣은 파일을 고릅니다. `/work-kit:wiki-ingest raw/PROJ-12`처럼 파일이나 폴더를 바로 적어도 됩니다. 무엇을 만들지 먼저 보여 주고, 확인을 받은 뒤 반영합니다.
-4. `/work-kit:wiki-query <궁금한 점>`으로 찾아봅니다.
+새 기능을 설계부터 만들려면 [SDD 전체 흐름](plugins/work-kit/skills/sdd-design/README.md#sdd-전체-흐름)을, C/C++ 프로젝트라면 [tdd-guard 사용법](plugins/work-kit/skills/tdd-guard/README.md)을 봅니다.
 
 ## 일하는 흐름
 
-1. **새 레포를 맡으면:** `repo-check`로 `CLAUDE.md`를 준비합니다.
-2. **작업 전:** 비슷한 일이나 결정이 있었는지 `wiki-query`로 찾습니다.
-3. **새로 만들 때:** `sdd-design`부터 다섯 단계로 진행합니다.
-4. **C/C++ 개발 중:** `tdd-guard`를 등록해 두면 테스트를 먼저 쓰고 결과를 PASS/FAIL로 받습니다.
-5. **작업 후:** `repo-check`로 `CLAUDE.md`를 맞춥니다. 기록(문제, 판단 근거, 결과)은 `raw/`에 넣고 `wiki-ingest`로 반영합니다.
-6. **가끔:** `wiki-lint`로 끊어진 링크와 반영하지 않은 원본을 점검합니다.
+1. **새 레포를 맡으면:** [`repo-check`](plugins/work-kit/skills/repo-check/README.md)로 `CLAUDE.md`를 준비합니다.
+2. **작업 전:** 비슷한 일이나 결정이 있었는지 [`wiki-query`](plugins/work-kit/skills/wiki-query/README.md)로 찾습니다.
+3. **새로 만들 때:** [`sdd-design`](plugins/work-kit/skills/sdd-design/README.md)부터 다섯 단계로 진행합니다.
+4. **C/C++ 개발 중:** [`tdd-guard`](plugins/work-kit/skills/tdd-guard/README.md)를 등록해 두면 테스트를 먼저 쓰고 결과를 PASS/FAIL로 받습니다.
+5. **작업 후:** [`repo-check`](plugins/work-kit/skills/repo-check/README.md)로 `CLAUDE.md`를 맞춥니다. 기록(문제, 판단 근거, 결과)은 `raw/`에 넣고 [`wiki-ingest`](plugins/work-kit/skills/wiki-ingest/README.md)로 반영합니다.
+6. **가끔:** [`wiki-lint`](plugins/work-kit/skills/wiki-lint/README.md)로 끊어진 링크와 반영하지 않은 원본을 점검합니다.
 
 `CLAUDE.md`에는 지금 어디를 어떻게 고치는지를, 위키에는 왜 그렇게 정했는지를 남깁니다.
 
-위키에서 알아 둘 규칙은 세 가지입니다.
-
-- `raw/`는 사용자가 넣고 Claude는 읽기만 합니다. `wiki/`는 Claude가 씁니다.
-- 위키의 모든 서술에는 근거가 된 원본 링크가 붙습니다. 근거가 없으면 쓰지 않습니다.
-- 위키는 내 컴퓨터에만 커밋합니다. 원격 저장소에 올리지 않습니다.
-
-전체 규칙은 [`wiki-rules.md`](plugins/work-kit/rules/wiki-rules.md)에 있습니다.
-
-## 내 규칙 더하기
-
-위키 폴더에 `CLAUDE.md`를 만들어 적습니다. 공통 규칙과 다르면 `CLAUDE.md`를 따릅니다. 바꾸고 싶은 것만 적는 편이 좋습니다. 공통 규칙을 그대로 복사해 두면 플러그인이 업데이트되어도 복사한 내용이 계속 우선합니다.
+위키를 쓸 때 알아 둘 규칙은 [위키 규칙](plugins/work-kit/skills/wiki-ingest/README.md#위키-규칙)에 있습니다.
 
 ## 업데이트
 
@@ -162,8 +80,7 @@ claude plugin update work-kit@work-kit
 ## 참고
 
 - `repo-check`의 분류(길 찾기, 문서 품질, 숨은 규칙, 의존 관계, 검증, 최신 유지)와 "점수 + 대시보드 + 우선순위 할 일" 구성은 [jha0313/agentic-eng-plugin](https://github.com/jha0313/agentic-eng-plugin)의 `ai-readiness-cartography`를 참고해 "준비" 목적에 맞게 다시 만들었습니다. 배점, 문장, 코드, 템플릿은 새로 썼습니다.
-- 모듈마다 짧은 안내를 두고 적힌 경로를 검증하는 방식은 Meta의 글 [How Meta used AI to map tribal knowledge in large-scale data pipelines](https://engineering.fb.com/2026/04/06/developer-tools/how-meta-used-ai-to-map-tribal-knowledge-in-large-scale-data-pipelines/)를 참고했습니다.
-- 위키 폴더 밖에서 실행하면 파일을 읽거나 저장할 때 권한 확인이 뜰 수 있습니다. `/add-dir <위키 폴더>`를 먼저 실행하면 줄어듭니다.
+- `repo-check`가 모듈마다 짧은 안내를 두고 적힌 경로를 검증하는 방식은 Meta의 글 [How Meta used AI to map tribal knowledge in large-scale data pipelines](https://engineering.fb.com/2026/04/06/developer-tools/how-meta-used-ai-to-map-tribal-knowledge-in-large-scale-data-pipelines/)를 참고했습니다.
 
 ## 함께 쓰면 좋은 스킬
 
