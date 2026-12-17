@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: repo-check-prepare
+description: 준비 요청에 repo-check가 호출되고, 지도와 질문을 보여 준 뒤 승인 전에는 CLAUDE.md를 쓰지 않는다
+tags: [repo-check, trigger]
+context:
+  scaffold_script: scaffold.sh
