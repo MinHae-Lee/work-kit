@@ -17,6 +17,8 @@ bash plugins/work-kit/skills/repo-check/scripts/check_paths_test.sh
 bash plugins/work-kit/skills/repo-check/scripts/measure_test.sh
 bash plugins/work-kit/skills/wiki-lint/scripts/check_test.sh
 bash plugins/work-kit/skills/tdd-guard/scripts/tdd-guard_test.sh
+# 스킬 호출·동작(비용이 든다. 빠르게 볼 때 --runs 1 --ablation none)
+claude plugin eval plugins/work-kit --scaffold --allow-tools Bash Write Edit --no-publish
 ```
 
 ## 변경 흐름
