@@ -14,6 +14,7 @@ Claude Code 플러그인 저장소다. 누구나 설치하고 기여할 수 있�
 claude plugin validate . && claude plugin validate plugins/work-kit
 bash plugins/work-kit/scripts/wiki_root_test.sh
 bash plugins/work-kit/skills/repo-check/scripts/check_paths_test.sh
+bash plugins/work-kit/skills/repo-check/scripts/measure_test.sh
 bash plugins/work-kit/skills/wiki-lint/scripts/check_test.sh
 bash plugins/work-kit/skills/tdd-guard/scripts/tdd-guard_test.sh
 ```

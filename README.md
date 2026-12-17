@@ -9,7 +9,7 @@
 
 | 스킬 | 하는 일 | 이렇게 말해도 됩니다 |
 |---|---|---|
-| [`/work-kit:repo-check`](plugins/work-kit/skills/repo-check/README.md) | 레포 구조를 파악해 `CLAUDE.md`를 준비하고, 개발 뒤 어긋난 곳을 맞춤 | "레포 준비해줘", "개발 끝났으니 CLAUDE.md 맞춰줘" |
+| [`/work-kit:repo-check`](plugins/work-kit/skills/repo-check/README.md) | 레포의 **AI Workflow Setup**(에이전트가 일할 기반)을 100점으로 재서 대시보드로 보여 주고, `CLAUDE.md`를 준비하고, 개발 뒤 어긋난 곳을 맞춤 | "AI Workflow Setup 점수 보여줘", "레포 준비해줘", "개발 끝났으니 CLAUDE.md 맞춰줘" |
 | [`/work-kit:sdd-design`](plugins/work-kit/skills/sdd-design/README.md) | SDD 1단계. 무엇을 왜 만들지 묻고 설계 문서로 정리 | "SDD로 시작하자" |
 | [`/work-kit:sdd-plan`](plugins/work-kit/skills/sdd-plan/README.md) | SDD 2단계. 설계를 확인 가능한 단계로 나눔 | "SDD 계획 세워줘" |
 | [`/work-kit:sdd-implement`](plugins/work-kit/skills/sdd-implement/README.md) | SDD 3단계. 계획대로 구현하고 단계마다 확인 후 커밋 | "plan.md대로 구현해줘" |
@@ -47,7 +47,7 @@ Claude Code에서 차례로 입력합니다.
 설치를 마쳤다면 차례로 해 봅니다. 스킬마다 자세한 사용법은 위 표의 이름을 누르면 나옵니다.
 
 0. **위키 폴더 확인:** 설치할 때 정한 위키 폴더가 맞는지 확인합니다. 바꾸려면 `/plugin configure work-kit@work-kit`으로 정하고 다시 시작합니다. → [각자 정하는 값: 위키 폴더](#각자-정하는-값-위키-폴더)
-1. **레포 준비:** 맡은 레포 폴더에서 `/work-kit:repo-check`를 실행합니다. Claude가 `CLAUDE.md`를 둘 곳과 변경 흐름을 지도로 보여 주고 질문합니다. 승인하기 전에는 어떤 파일도 바뀌지 않습니다. → [repo-check 사용법](plugins/work-kit/skills/repo-check/README.md)
+1. **레포 준비:** 맡은 레포 폴더에서 `/work-kit:repo-check`를 실행합니다. Claude가 AI Workflow Setup 점수를 대시보드로 보여 주고, `CLAUDE.md`를 둘 곳과 변경 흐름을 지도로 보여 주며 질문합니다. 승인하기 전에는 어떤 파일도 바뀌지 않습니다. → [repo-check 사용법](plugins/work-kit/skills/repo-check/README.md)
 2. **위키에 기록 남기기:** 먼저 `/work-kit:wiki-ingest`를 실행해 설치할 때 정한 위키 폴더에 기본 구조를 만듭니다. 그다음 위키 폴더의 `raw/`에 업무 기록 md 파일 하나를 넣고 `/work-kit:wiki-ingest`를 다시 실행합니다. → [wiki-ingest 사용법](plugins/work-kit/skills/wiki-ingest/README.md)
 3. **위키에서 찾기:** `/work-kit:wiki-query <궁금한 점>`으로 방금 넣은 기록을 근거와 함께 찾아봅니다. → [wiki-query 사용법](plugins/work-kit/skills/wiki-query/README.md)
 
@@ -79,8 +79,9 @@ claude plugin update work-kit@work-kit
 
 ## 참고
 
+- `repo-check`의 분류(길 찾기, 문서 품질, 숨은 규칙, 의존 관계, 검증, 최신 유지)와 "점수 + 대시보드 + 우선순위 할 일" 구성은 [jha0313/agentic-eng-plugin](https://github.com/jha0313/agentic-eng-plugin)의 `ai-readiness-cartography`를 참고해 "준비" 목적에 맞게 다시 만들었습니다. 배점, 문장, 코드, 템플릿은 새로 썼습니다.
 - `repo-check`가 모듈마다 짧은 안내를 두고 적힌 경로를 검증하는 방식은 Meta의 글 [How Meta used AI to map tribal knowledge in large-scale data pipelines](https://engineering.fb.com/2026/04/06/developer-tools/how-meta-used-ai-to-map-tribal-knowledge-in-large-scale-data-pipelines/)를 참고했습니다.
 
 ## 함께 쓰면 좋은 스킬
 
-`repo-check`는 총점이나 등급을 매기지 않습니다. 레포가 AI 도구로 작업하기 좋은 상태인지 점수로 확인하려면 `ai-readiness-cartography`를 씁니다. 다른 분이 만든 스킬이라 이 플러그인에는 넣지 않았습니다. 원본 저장소 [jha0313/agentic-eng-plugin](https://github.com/jha0313/agentic-eng-plugin)에서 설치합니다.
+`repo-check`는 AI Workflow Setup, 곧 "준비" 목적의 점수입니다. 에이전트 작업 성과(G)까지 포함한 평가 점수가 필요하면 원본 `ai-readiness-cartography`를 씁니다. 다른 분이 만든 스킬이라 이 플러그인에는 넣지 않았습니다. 원본 저장소 [jha0313/agentic-eng-plugin](https://github.com/jha0313/agentic-eng-plugin)에서 설치합니다.
