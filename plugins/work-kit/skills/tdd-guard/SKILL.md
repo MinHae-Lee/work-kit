@@ -1,6 +1,6 @@
 ---
 name: tdd-guard
-description: Use when the user mentions tdd-guard, or when a session-start notice says this project uses tdd-guard and C/C++ code is about to be written, fixed, or cleaned up.
+description: C/C++ 프로젝트에서 코드를 쓰기 전에 요청한 동작마다 테스트를 먼저 쓰게 하고, 결과를 PASS/FAIL로 보고한다. 프로젝트에 훅을 등록하면 테스트 없이 구현 파일을 만들거나 테스트를 돌리지 않고 끝내는 것을 막는다. 사용자가 tdd-guard를 언급할 때, 또는 세션 시작 안내에 이 프로젝트가 tdd-guard를 쓴다고 나오고 C/C++ 코드를 쓰거나 고치거나 정리하려 할 때 사용.
 argument-hint: "[remove | 요청 내용]"
 ---
 
